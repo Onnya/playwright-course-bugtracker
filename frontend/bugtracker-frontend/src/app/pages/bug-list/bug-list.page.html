@@ -1,0 +1,76 @@
+<div class="page-header">
+    <h1>Bugs</h1>
+
+    <a routerLink="/bugs/new" class="btn btn-primary"> + Create Bug </a>
+</div>
+
+<p *ngIf="status() === 'loading'">Loading bugs...</p>
+
+<p *ngIf="status() === 'empty'">No bugs found</p>
+
+<p *ngIf="status() === 'error'" class="error">Failed to load bugs</p>
+
+<table class="bugs-table" *ngIf="status() === 'loaded'">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let bug of bugs()">
+            <td>#{{ bug.id }}</td>
+
+            <td>
+                <a [routerLink]="['/bugs', bug.id]"> {{ bug.title }} </a>
+            </td>
+
+            <td>
+                <span
+                    class="badge badge-severity"
+                    [class]="bug.severity.toLowerCase()"
+                >
+                    {{ bug.severity }}
+                </span>
+            </td>
+
+            <td>{{ bug.status }}</td>
+
+            <td>{{ bug.updatedAt | date:'short' }}</td>
+
+            <td>
+                <a
+                    [routerLink]="['/bugs', bug.id]"
+                    class="btn btn-ghost btn-sm"
+                >
+                    View
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="pagination" *ngIf="status() === 'loaded' && totalPages() > 1">
+    <button
+        class="btn btn-secondary"
+        (click)="prevPage()"
+        [disabled]="currentPage() === 0"
+    >
+        ← Prev
+    </button>
+
+    <span> Page {{ currentPage() + 1 }} of {{ totalPages() }} </span>
+
+    <button
+        class="btn btn-secondary"
+        (click)="nextPage()"
+        [disabled]="currentPage() >= totalPages() - 1"
+    >
+        Next →
+    </button>
+</div>

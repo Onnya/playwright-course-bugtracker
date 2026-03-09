@@ -1,0 +1,22 @@
+<header class="app-header">
+    <div class="header-left">
+        <a routerLink="/bugs" class="logo"> BugTracker </a>
+    </div>
+
+    <nav class="header-nav" *ngIf="auth.isAuthenticated()">
+        <a routerLink="/bugs" routerLinkActive="active"> Bugs </a>
+
+        <a routerLink="/kanban" routerLinkActive="active"> Kanban </a>
+    </nav>
+
+    <div class="header-right" *ngIf="auth.isAuthenticated()">
+        <span class="username"> {{ auth.currentUser() }} </span>
+        <button class="btn btn-secondary btn-sm" (click)="auth.logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="app-main">
+    <router-outlet></router-outlet>
+</main>

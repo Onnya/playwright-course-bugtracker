@@ -1,0 +1,8 @@
+a {
+    color: #4c6ef5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

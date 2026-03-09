@@ -1,0 +1,47 @@
+<h1>Kanban</h1>
+
+<div class="board">
+    <div
+        class="column"
+        *ngFor="let status of statuses"
+        (dragover)="onColumnDragOver($event, status)"
+        (dragleave)="onColumnDragLeave()"
+        (drop)="onColumnDrop(status)"
+        [class.drag-over]="dragOverStatus() === status"
+    >
+        <h3>{{ status }}</h3>
+
+        <div
+            class="card"
+            *ngFor="let bug of bugsByStatus()[status]"
+            draggable="true"
+            (dragstart)="onDragStart(bug.id)"
+            (dragend)="onDragEnd()"
+        >
+            <a
+                class="card-header"
+                [routerLink]="['/bugs', bug.id]"
+                (click)="$event.stopPropagation()"
+                draggable="false"
+            >
+                <span class="bug-id">#{{ bug.id }}</span>
+                <span class="bug-title">{{ bug.title }}</span>
+            </a>
+
+            <div class="card-body">
+                <div class="card-badges">
+                    <span
+                        class="badge badge-severity"
+                        [class]="bug.severity.toLowerCase()"
+                    >
+                        {{ bug.severity }}
+                    </span>
+
+                    <span *ngIf="bug.blocking" class="badge badge-blocking">
+                        ⛔ Blocking
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

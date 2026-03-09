@@ -1,0 +1,70 @@
+.board {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.column {
+    border: 1px solid #ddd;
+    padding: 8px;
+    width: 260px;
+    min-height: 300px;
+    background: #fafafa;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.card {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    margin-bottom: 12px;
+    cursor: grab;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+/* HEADER */
+.card-header {
+    display: block;
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+    color: #222;
+    background: #f9f9f9;
+}
+
+.card-header:hover {
+    background: #f1f1f1;
+}
+
+.bug-id {
+    font-size: 12px;
+    color: #777;
+    margin-right: 6px;
+}
+
+.bug-title {
+    font-weight: 500;
+}
+
+/* BODY */
+.card-body {
+    padding: 10px;
+    min-height: 36px;
+}
+
+.column.drag-over {
+    background: #f0f6ff;
+    border-color: #4c8dff;
+}
+
+.card-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}

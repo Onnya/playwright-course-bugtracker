@@ -1,0 +1,15 @@
+<div class="form-field">
+
+  <label *ngIf="label">
+    {{ label }}
+  </label>
+
+  <!-- input -->
+  <ng-content></ng-content>
+
+  <!-- errors -->
+  <div class="field-error">
+    <ng-content select="[error]"></ng-content>
+  </div>
+
+</div>

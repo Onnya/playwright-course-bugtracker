@@ -1,0 +1,90 @@
+<nav class="details-nav">
+    <a routerLink="/bugs">Back</a>
+</nav>
+
+<ng-container *ngIf="state$ | async as state">
+    <!-- Loading / Errors -->
+
+    <p *ngIf="state.status === 'loading'" class="info-text">Loading bug...</p>
+
+    <p *ngIf="state.status === 'not-found'" class="error-text">Bug not found</p>
+
+    <p *ngIf="state.status === 'error'" class="error-text">
+        Failed to load bug
+    </p>
+
+    <!-- Loaded -->
+
+    <div class="details-card" *ngIf="state.status === 'loaded'">
+        <!-- Title -->
+        <h1 class="details-title">{{ state.bug.title }}</h1>
+
+        <!-- Status -->
+        <div class="status-section">
+            <div class="current-status">
+                <span class="meta-label">Status</span>
+
+                <span
+                    class="badge badge-status"
+                    [class]="state.bug.status.toLowerCase()"
+                >
+                    {{ state.bug.status }}
+                </span>
+            </div>
+
+            <div class="status-actions">
+                <button
+                    *ngFor="let s of statuses"
+                    (click)="updateStatus(s)"
+                    [disabled]="s === state.bug.status"
+                    class="btn btn-ghost"
+                    [class.active]="s === state.bug.status"
+                >
+                    {{ s }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Meta (Severity + Blocking) -->
+        <div class="details-meta">
+            <div class="meta-group">
+                <span class="meta-label">Severity</span>
+
+                <span
+                    class="badge badge-severity"
+                    [class]="state.bug.severity.toLowerCase()"
+                >
+                    {{ state.bug.severity }}
+                </span>
+            </div>
+
+            <div class="meta-group" *ngIf="state.bug.blocking">
+                <span class="meta-label">Priority</span>
+
+                <span class="badge badge-blocking"> ⛔ Blocking </span>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="details-section">
+            <span class="meta-label">Description</span>
+
+            <p class="description">
+                {{ state.bug.description || 'No description provided.' }}
+            </p>
+        </div>
+
+        <!-- Timestamps -->
+        <div class="details-section timestamps">
+            <div>
+                <span class="meta-label">Created</span>
+                <div>{{ state.bug.createdAt | date:'medium' }}</div>
+            </div>
+
+            <div>
+                <span class="meta-label">Updated</span>
+                <div>{{ state.bug.updatedAt | date:'medium' }}</div>
+            </div>
+        </div>
+    </div>
+</ng-container>

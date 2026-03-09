@@ -1,0 +1,36 @@
+<div class="login-container">
+    <div class="login-card">
+        <h1 class="login-title">BugTracker Login</h1>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <app-form-field label="Username">
+                <input
+                    type="text"
+                    formControlName="username"
+                    placeholder="admin"
+                />
+            </app-form-field>
+
+            <app-form-field label="Password">
+                <app-password-field [control]="passwordControl">
+                </app-password-field>
+            </app-form-field>
+
+            <p *ngIf="error()" class="error-text">
+                Invalid username or password
+            </p>
+
+            <button
+                type="submit"
+                class="btn btn-primary login-button"
+                [disabled]="form.invalid || loading()"
+            >
+                {{ loading() ? 'Logging in...' : 'Login' }}
+            </button>
+        </form>
+        <p class="auth-footer">
+            No account?
+            <a routerLink="/register">Register</a>
+        </p>
+    </div>
+</div>

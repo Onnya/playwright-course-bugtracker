@@ -1,0 +1,52 @@
+<h1>Create Bug</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <app-form-field label="Title">
+        <input
+            id="title"
+            type="text"
+            formControlName="title"
+            placeholder="Enter a title..."
+        />
+
+        <div
+            error
+            *ngIf="form.controls.title.touched && form.controls.title.errors?.['required']"
+        >
+            Title is required
+        </div>
+    </app-form-field>
+
+    <app-form-field label="Description">
+        <textarea
+            id="description"
+            rows="4"
+            formControlName="description"
+            placeholder="Describe the bug..."
+        ></textarea>
+    </app-form-field>
+
+    <app-form-field label="Severity">
+        <select id="severity" formControlName="severity">
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="CRITICAL">CRITICAL</option>
+        </select>
+    </app-form-field>
+
+    <div class="form-field checkbox-field">
+        <label>
+            <input type="checkbox" formControlName="blocking" />
+            Blocking bug
+        </label>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            Create
+        </button>
+
+        <a routerLink="/bugs" class="btn btn-secondary"> Cancel </a>
+    </div>
+</form>
